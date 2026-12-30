@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Письмо за шкафом</title>
-<meta name="claude:search" content="Новогодняя игра-квест для телефона из семи заданий. Эльф Шуршик потерял письмо, и игрок помогает ему: отгадывает загадку, рисует лицо мандарину, ищет вещи в тёмной комнате с фонариком, рисует вслепую, придумывает снежинку, повторяет мелодию на колокольчиках, бросает подарки в трубы и складывает волшебное слово, чтобы открыть сундук с письмом Деда Мороза. Рисованная зимняя ночь, игра-открытка.">
+<meta name="claude:search" content="Новогодняя игра-квест для телефона из десяти заданий. Эльф Шуршик потерял письмо, и игрок помогает ему: рисует лицо мандарину, ищет вещи с фонариком, льёт суп из окна на прохожих, рисует вслепую, варит бабушкин компот, повторяет мелодию на колокольчиках, развозит подарки, зажигает фонари и собирает ключи и буквы, чтобы открыть сундук с письмом Деда Мороза. Рисованная зимняя ночь, игра-открытка.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
 /* ============ ЗДЕСЬ МОЖНО МЕНЯТЬ ТЕКСТ ============ */
@@ -107,13 +107,38 @@ canvas{touch-action:none;display:block}
 .bells{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:2px;padding:0 10px}
 .bells button{flex:1;max-width:84px;transform:translateY(var(--h));transition:opacity .2s}.bells svg{overflow:visible;display:block;width:100%;transform-origin:50% -60%}
 .bells.wait button{cursor:default}.bells .hit svg{animation:ding .55s}
-.land{position:absolute;left:-100vw;right:-100vw;bottom:-400px;height:488px;background:#dff3f5}
+.land{position:absolute;left:-100vw;right:-100vw;bottom:-400px;height:488px;background:#c5e3e8}
 #hs{position:absolute;inset:0 -100vw;margin:0 100vw;pointer-events:none}.hs{position:absolute;left:0;top:0;will-change:transform}.hs svg{display:block;width:100%}
 .lit .wn rect{fill:#ffd45c}
 .gb{position:absolute;bottom:0;left:0;right:0;display:flex;gap:14px;justify-content:center}
 .gb button{width:76px;height:70px;border-radius:24px;background:#145362;box-shadow:0 5px 0 #0a2c3a;display:grid;place-items:center}.gb button:active{transform:translateY(4px);box-shadow:none}.gb svg{width:52px}
 .gf{position:absolute;left:0;top:0;width:46px;height:46px;pointer-events:none}
 .mine .fl{width:24px;height:24px;border-radius:0;background:var(--fl) center/contain no-repeat;opacity:.95}
+.key{width:min(38vw,22vh,170px);position:relative;animation:pop .6s}.key svg{display:block;width:100%}
+.lets.ks{gap:20px}.lets.ks button{width:64px;height:102px;border-radius:14px;box-shadow:none}
+.mum #say{background:#ffe9b8;grid-column:1/-1;justify-content:center;text-align:center;border-radius:22px}.mum #face{display:none}
+.pave{position:absolute;left:-100vw;right:-100vw;bottom:-400px;height:434px;background:#c5e3e8;border-top:7px solid #fff}
+.w3{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;padding:0 6px}
+.w3 button{width:min(29vw,24vh,132px)}.w3 svg{display:block;width:100%}.op{display:none}.open .op{display:block}.open .cl{display:none}.open .pan{animation:pour .6s;transform-box:fill-box;transform-origin:50% 50%}
+.chips.lo{top:auto;bottom:calc(100% - min(38vw,31vh,172px))}
+.pp{position:absolute;left:0;top:0;will-change:transform}.pp svg{display:block;width:100%;overflow:visible}
+.leg{animation:leg .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.leg.b2{animation-direction:alternate-reverse}
+.nd{display:none}.wet .nd{display:block}.noum .um{transform:translate(18px,176px) rotate(196deg) scale(.55);transform-origin:66px -20px;opacity:0;transition:.4s}
+.gst .leg,.ph .leg{animation:none}
+.sp{z-index:1;position:absolute;left:0;top:0;width:52px;pointer-events:none}.sp svg{display:block}
+.mem.dk{color:#fff;background:#0c2530;border-radius:14px;padding:3px 12px;font-size:17px}
+.pot{position:absolute;left:50%;top:2%;width:min(66vw,29vh,300px);transform:translateX(-50%);transition:.5s}.pot svg{display:block;width:100%;overflow:visible}.pot.bigp{top:12%;width:min(88vw,42vh,400px)}
+.tray{position:absolute;left:0;right:0;bottom:4px;display:grid;grid-template-columns:repeat(4,minmax(0,84px));gap:8px;justify-content:center;padding:0 12px}
+.tray button{height:min(74px,10vh);border-radius:20px;background:#fff6df;box-shadow:0 5px 0 #0c5a55;display:grid;place-items:center}.tray button[disabled]{opacity:.25}.tray svg{height:min(56px,7.600vh);display:block}
+.thr{position:absolute;width:54px;pointer-events:none;animation:thr .6s ease-in forwards}
+.ctm{position:absolute;width:min(30vw,130px);left:50%;top:calc(50% + min(24vw,104px));margin-left:-120px;animation:rise .5s}
+.sled .ctp{position:absolute;right:96px;bottom:42px;width:32px}
+.hw{fill:#ffd98a;transition:fill .8s}.hw.off{fill:#0d2c3a}
+.gl{opacity:0;transition:opacity 1s;pointer-events:none}.lamp.on .gl{opacity:1}#arm{transition:opacity .9s}.bu{fill:#3a5662;transition:fill .5s}.on .bu{fill:#ffe28a}.nx .bu{animation:blink 1.4s infinite}
+.sh{fill:#b9804a;transition:fill .6s}.rd .sh{animation:blink2 1.400s infinite}.on .sh{fill:#ffe28a;animation:none}[data-i=room].on .gl{opacity:1}
+.warm{position:absolute;inset:-200px;pointer-events:none;opacity:0;transition:opacity 1.500s;background:radial-gradient(circle at 25% 75%,#ffb84a22,#0000 60%)}.warm.on{opacity:1}
+.stn{position:absolute;right:6px;bottom:4px;width:120px}
+.keep .l2{transform:rotate(-1.500deg)}.keep .ph{width:100%;aspect-ratio:1;background:#a9dbe0;margin:8px 0;display:block}.keep .jr{display:block;width:62%;margin:0 auto 6px}
 #mail{position:fixed;inset:0;overflow-y:auto;z-index:5;background:var(--night);-webkit-overflow-scrolling:touch}
 #mail .in{max-width:600px;margin:auto;padding:max(26px,env(safe-area-inset-top,0px)) 16px 60px}
 .sheet{background:var(--paper);color:#4b2318;font:22px/1.42 Neucha,'Comic Sans MS',cursive;padding:34px clamp(20px,6vw,46px) 30px;position:relative;animation:drop .7s;user-select:text;-webkit-user-select:text}
@@ -135,6 +160,11 @@ canvas{touch-action:none;display:block}
 @keyframes fall{to{translate:30px 105vh}}
 @keyframes wob{0%,60%,100%{transform:none}70%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}}
 @keyframes ding{20%{transform:rotate(13deg) scale(1.12);filter:brightness(1.35)}55%{transform:rotate(-9deg) scale(1.06)}}
+@keyframes pour{40%{transform:rotate(38deg) translateY(-6px)}}
+@keyframes leg{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+@keyframes thr{50%{translate:calc(var(--dx)*.5) calc(var(--dy)*1.1 - 40px);rotate:160deg}100%{translate:var(--dx) var(--dy);rotate:300deg;scale:.5;opacity:.6}}
+@keyframes blink{50%{fill:#ffe28a}}
+@keyframes blink2{50%{fill:#ffd98a}}
 @keyframes bob{50%{transform:translateY(-7px) rotate(1.5deg)}}
 @media(max-width:389px){#top{justify-content:flex-start;padding-left:8px}}
 @media(max-height:660px){body{font-size:16px}#top{height:62px}.slot{margin-top:14px}#snd{top:10px}#talk{min-height:150px}.tall #talk{min-height:204px}.gb button{height:54px}.gb svg{width:42px}}
@@ -162,8 +192,8 @@ canvas{touch-action:none;display:block}
 const $=s=>document.querySelector(s), stage=$('#stage'), app=$('#app');
 const COL={'К':'#ff8f1f','А':'#dc3a4b','Ш':'#1f9a86','М':'#d99a0b','Ы':'#2f8fb0','Л':'#c4562a'}, WORD='МАЛЫШКА', ORDER='КАШАМЫЛ';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const KEY='shurshik2';
-let S={step:0,got:0,face:'',deer:'',deerL:'',flake:'',boy:'',done:false}, quiet=false, stop=null;
+const KEY='shurshik3';
+let S={step:0,got:0,face:'',deer:'',deerL:'',flake:'',boy:'',keys:0,cat:0,post:false,hat:false,kab:0,done:false}, quiet=false, stop=null;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -195,13 +225,14 @@ const chest=(open)=>`<g><ellipse cx="200" cy="318" rx="150" ry="16" fill="#0a2c3
 
 /* ---------- общий ход ---------- */
 const slots=()=>$('#slots').innerHTML=[...ORDER].map((c,i)=>i<S.got?`<div class="slot on" style="background:${COL[c]}">${c}</div>`:'<div class="slot">?</div>').join('');
-const say=(t,m='ok',btns=[])=>{const b=$('#say').cloneNode(false);b.innerHTML=t;$('#say').replaceWith(b);$('#face').innerHTML=elfSvg(m);
+const say=(t,m='ok',btns=[])=>{const b=$('#say').cloneNode(false);b.innerHTML=t;$('#say').replaceWith(b);$('#face').innerHTML=m==='gran'||m==='wink'?gran(m==='wink'):m==='mama'?'':elfSvg(m);app.classList.toggle('mum',m==='mama');
   $('#btns').innerHTML='';btns.forEach(([l,f,c])=>{const e=document.createElement('button');e.className='b '+(c||'');e.textContent=l;e.onclick=()=>{tap();f()};$('#btns').append(e)})};
 const talk=(arr,end)=>{let i=0;const go=()=>{const [t,m,l]=arr[i++];say(t,m,[[l||'Дальше',()=>i<arr.length?go():end()]])};go()};
 const set=(h,tall)=>{if(stop){stop();stop=null}app.classList.toggle('tall',!!tall);stage.innerHTML=h};
-const award=(i,t)=>{const c=ORDER[i],next=i+2;S.got=i+1;S.step=next;save();slots();yes();
+const rays=`<svg class="ray" viewBox="-100 -100 200 200" aria-hidden="true">${Array.from({length:12},(_,i)=>`<path d="M0 0L-9-98H9Z" fill="#ffd45c" opacity=".3" transform="rotate(${i*30})"/>`).join('')}</svg>`;
+const award=(i,t)=>{const c=ORDER[i],next=S.step+1;S.got=i+1;S.step=next;save();slots();yes();
   set(`<div class="win"><svg class="ray" viewBox="-100 -100 200 200" aria-hidden="true">${Array.from({length:12},(_,i)=>`<path d="M0 0L-9-98H9Z" fill="#ffd45c" opacity=".3" transform="rotate(${i*30})"/>`).join('')}</svg><div class="ball" style="background:${COL[c]}">${c}</div></div>`);
-  say(t,'joy',[[next===8?'К сундуку!':'Что дальше?',()=>STEPS[next]()]])};
+  say(t,'joy',[['Что дальше?',()=>STEPS[next]()]])};
 
 /* рисование пальцем */
 const pad=(cv,o)=>{let st=[],cur=null,ctx=cv.getContext('2d'),color=o.color,w=o.w||.028;
@@ -234,14 +265,14 @@ const title=()=>{app.classList.add('title');
   if(S.done){add('Перечитать письмо',mail);add('Заново',reset,'g')}
   else if(S.step){add('Продолжить',()=>enter(S.step));add('Заново',reset,'g')}
   else add('Заглянуть за шкаф',()=>enter(0))};
-const reset=()=>{S={step:0,got:0,face:'',deer:'',deerL:'',flake:'',boy:'',done:false};save();snow();enter(0)};
+const reset=()=>{S={step:0,got:0,face:'',deer:'',deerL:'',flake:'',boy:'',keys:0,cat:0,post:false,hat:false,kab:0,done:false};save();snow();enter(0)};
 const enter=n=>{app.classList.remove('title');slots();STEPS[n]()};
 
 const chestPic=(o)=>`<svg class="pic" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${chest(o)}</svg>`;
 const intro=()=>{set(chestPic());talk([
   ['Ой! Ты меня видишь? Тогда тсс. Я Шуршик, младший эльф по шкафам.','oh'],
   ['У меня беда. Много лет назад я уронил за шкаф одно очень важное письмо.','shut'],
-  ['Письмо я нашёл! Но оно заперлось в сундуке. А волшебное слово из семи букв я… тоже потерял.','oh'],
+  ['Письмо я нашёл! Но оно заперто в сундуке: три замка и волшебное слово из семи букв. И всё это я… тоже потерял.','oh'],
   ['Поможешь мне? Только Деду Морозу ни слова!','ok','Помогу!']],()=>{S.step=1;save();mandarin()})};
 
 /* ---------- 1. загадка и мандарин ---------- */
@@ -315,7 +346,9 @@ const sani=()=>{const Q=[
     oops();say(D[i]||'О, это нам тоже пригодится! Но сейчас ищем другое.','ok',[hb])};
   say('Сани развалились, а в комнате погас свет! Вот фонарик, води пальцем. '+Q[0][1],'oh',[hb])};
 const built=()=>{set(`<div class="win"><div style="width:min(76vw,38vh,360px)">${sledge.replace('class="sl"','')}</div></div>`);yes();
-  say('Готово! Немного косые, зато чем страннее сани, тем быстрее летят. Смотри, что в подушке было!','joy',[['Что там?',()=>award(1,'Вторая буква! Но у нас новая беда…')]])};
+  const last=t=>{save();say(t,'joy',[['Что там?',()=>award(1,'Вторая буква! Ой, что за шум под окном?')]])};
+  say('Готово! Немного косые, зато чем страннее сани, тем быстрее летят.','joy',[['Красота',()=>{stage.querySelector('.win').insertAdjacentHTML('beforeend',`<svg class="ctm" viewBox="128 280 124 78" aria-hidden="true">${catFig}</svg>`);note(262);note(330,.15);
+    say('Смотри, кот пришёл. Сел и смотрит на свою подушку. Берём его с собой?','oh',[['Берём!',()=>{S.cat=1;last('Кот делает вид, что ему всё равно. Но мурчит. Ой, а в подушке что-то лежало!')}],['Пусть спит',()=>{S.cat=2;last('Кот ушёл. Очень подозрительно ушёл. Ой, а в подушке что-то лежало!')}]])}]])};
 
 /* ---------- 3 и 7. рисование вслепую ---------- */
 const TIME=60;
@@ -360,7 +393,7 @@ const WHO=[
 const giftI=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${WHO[k].i}</svg>`;
 const house=(k,c)=>`<svg viewBox="0 0 150 190" aria-hidden="true"><path d="M94 14h36v60H94z" fill="#a34a26"/><path d="M118 14h12v60h-12z" fill="#81361b"/><path d="M88 8q24-10 48 0v12H88Z" fill="#fff"/><path d="M98 9h28v5H98z" fill="#0c2530"/><path d="M18 92h114v98H18z" fill="${c[0]}"/><path d="M104 92h28v98h-28z" fill="${c[1]}"/><path d="M75 34L-2 100q4 10 14 4L75 54l63 50q10 6 14-4Z" fill="#fff"/><path d="M75 54L20 98h110Z" fill="${c[1]}"/><g class="wn"><rect x="38" y="96" width="74" height="70" rx="8" fill="#123c4a"/></g><g transform="translate(75 138) scale(1.45)">${WHO[k].f}</g><path d="M34 166h82v9H34z" fill="#fff"/></svg>`;
 const gifts=()=>{const NEED=7,G=[['#dc7a43','#bb5c2a'],['#2b8b96','#1c7180'],['#e0a24b','#c08230']];
-  set(`<div class="land"></div><div id="hs"></div><div class="sled"><svg class="rope" viewBox="0 0 210 112"><path d="M62 62Q86 78 100 72" fill="none" stroke="#ff8f1f" stroke-width="3"/></svg><img class="deer" src="${S.deerL}" alt="">${sledge}<div class="md">${mand}<img src="${S.face}" alt=""></div></div><div class="gb">${WHO.map((w,i)=>`<button data-g="${i}" aria-label="${w.g}">${giftI(i)}</button>`).join('')}</div><div class="chips"><span id="cn">0 из ${NEED}</span></div>`,1);
+  set(`<div class="land"></div><div id="hs"></div><div class="sled"><svg class="rope" viewBox="0 0 210 112"><path d="M62 62Q86 78 100 72" fill="none" stroke="#ff8f1f" stroke-width="3"/></svg><img class="deer" src="${S.deerL}" alt="">${sledge}<div class="md">${mand}<img src="${S.face}" alt=""></div>${S.cat?`<svg class="ctp" viewBox="-22 -30 44 50" aria-hidden="true">${WHO[1].f.replace("#7a8090","#4c5261").replace(/3b1d14|20242c/g,"ffd45c")}</svg>`:""}</div><div class="gb">${WHO.map((w,i)=>`<button data-g="${i}" aria-label="${w.g}">${giftI(i)}</button>`).join('')}</div><div class="chips"><span id="cn">0 из ${NEED}</span></div>`,1);
   const hs=$('#hs'),sl=stage.querySelector('.sled');let W,H,gy,x0,HW,z=1,run=false,h=[],g=null,n=0,last=0,T=0,raf,bagK=[],ci=0,miss=0;
   const size=()=>{W=stage.clientWidth;H=stage.clientHeight;z=H<390?.72:1;gy=H-(z<1?66:84);HW=Math.min(150,H*.33);x0=W*.44;stage.querySelector('.land').style.height=404+H-gy+'px'};const ro=new ResizeObserver(size);ro.observe(stage);size();
   const pop=(x,y,t)=>{const m=document.createElement('div');m.className='mem';m.textContent=t;stage.append(m);const hw=m.offsetWidth/2+8;m.style.left=Math.max(hw,Math.min(W-hw,x))+'px';m.style.top=y+'px';setTimeout(()=>m.remove(),1800)};
@@ -383,16 +416,145 @@ const gifts=()=>{const NEED=7,G=[['#dc7a43','#bb5c2a'],['#2b8b96','#1c7180'],['#
       else if(g.y>=gy-8){pop(g.x,gy-60,'Пуф!');oops();land(MS[miss++%3],'oh')}}
     raf=requestAnimationFrame(loop)};
   raf=requestAnimationFrame(loop);stop=()=>{cancelAnimationFrame(raf);ro.disconnect()};
-  say('Раз летим, заодно развезём подарки! Зайцу морковку, коту рыбку, медведю мёд. Жми на подарок, когда подлетаем к трубе.','ok',[['Полетели!',()=>{run=true;say('Первый домик! Бросай чуть заранее.','joy')}]])};
+  say('Раз летим, заодно развезём подарки! Зайцу морковку, коту рыбку, медведю мёд. Жми на подарок, когда подлетаем к трубе.','ok',[['Полетели!',()=>{run=true;say(S.cat===2?'Бросай чуть заранее! Погоди… А кто положил в сани кота?':'Первый домик! Бросай чуть заранее. Кот, не ешь рыбку!','joy')}]])};
 
 /* ---------- 7. фоторобот ---------- */
 const boy=()=>{set(poster('Кто это был?','','Приходил ночью. Очень стеснялся.'));
   talk([['Важное дело! Пока я искал письмо, кто-то приходил и просил дописать в нём одну строчку.','oh'],['Приметы: хороший мальчик, скучает по тебе. Кажется, ты его знаешь.','ok'],['Нужен фоторобот. Опять с закрытыми глазами: он просил не подглядывать.','shut','Выключай свет']],
   ()=>blind({t:'Рисуй по памяти! Глаза, нос, улыбка, причёска. Время пойдёт, когда коснёшься экрана.',done(p){S.boy=p.png('#4b2a1b',true);save();set(poster('Хороший мальчик',S.boy,'Сходство: сто процентов'));big();
-    say('Ха! Точно он! Я его по ушам узнал.','joy',[['Он самый',()=>award(6,'Все семь! К, А, Ш, А, М, Ы, Л. Каша мыл… Кто мыл? Какую кашу?! Ладно, у сундука переставим.')]])}}))};
+    say('Ха! Точно он! Я его по ушам узнал.','joy',[['Он самый',()=>award(6,'Все семь! К, А, Ш, А, М, Ы, Л. Каша мыл… Кто мыл? Какую кашу?! Ладно, потом переставим.')]])}}))};
+
+/* ---------- ключи от сундука ---------- */
+const keySvg=k=>`<svg viewBox="0 0 100 160" aria-hidden="true"><path d="M43 78h14v74q-7 6-14 0z" fill="#ffd45c"/><path d="M50 78h7v74q-3 3-7 3z" fill="#dba42c"/><path d="M57 118h20v10H57zM57 136h14v10H57z" fill="#ffd45c"/><circle cx="50" cy="44" r="40" fill="#ffd45c"/><path d="M90 44a40 40 0 0 1-72 24q58 4 62-52 10 12 10 28Z" fill="#dba42c"/><circle cx="50" cy="44" r="28" fill="#0f4a5b"/>${['<path d="M30 44h40q-2 20-20 20t-20-20Z" fill="#dc3a4b"/><path d="M34 42q3-9 8 0t8 0 8 0 8 0" stroke="#fff3c4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 30q-4-5 0-9M56 30q-4-5 0-9" stroke="#a9dbe0" stroke-width="3" fill="none" stroke-linecap="round"/>','<ellipse cx="50" cy="51" rx="13" ry="16" fill="#ff8f1f"/><path d="M39 45l20 18M38 54l12 11M46 37l16 15M61 45L41 62M62 55L52 65M54 37L38 50" stroke="#b65605" stroke-width="1.8"/><path d="M50 38q-14-6-14-16 8 2 11 7 0-10 3-13 3 3 3 13 3-5 11-7 0 10-14 16Z" fill="#1f9a86"/>','<path d="M58 24a21 21 0 1 0 8 36 19 19 0 0 1-8-36Z" fill="#ffe9a8"/><path d="M66 30l2 5 5 .5-4 3.500 1 5-4-2.600-4.500 2.600 1-5-4-3.500 5.500-.5z" fill="#fff"/>'][k]}</svg>`;
+const awardKey=(i,t)=>{const next=S.step+1;S.keys=i+1;S.step=next;save();yes();
+  set(`<div class="win">${rays}<div class="key">${keySvg(i)}</div></div><div class="chips"><span>Ключ ${i+1} из 3</span></div>`);
+  say(t,'joy',[['Что дальше?',()=>STEPS[next]()]])};
+
+/* ---------- люди ---------- */
+const person=(k,wet)=>{const C={hat:['#7a5340','#5f3e2f','#2d3a44'],lad:['#ff8f1f','#d96f08','#2b6f86'],umb:['#c23a6e','#98265a','#5b3524'],post:['#2f7fae','#22648c','#22424f']}[k],long=k==='hat'||k==='umb';
+  return `<svg viewBox="0 -46 100 216" aria-hidden="true"><g class="leg"><path d="M38 112h13v48h9v8H38z" fill="${C[2]}"/></g><g class="leg b2"><path d="M51 112h13v48h9v8H51z" fill="${C[2]}"/></g>
+  <path d="M34 64q18-10 36 0l${long?'6 72H28':'3 52H31'}z" fill="${C[0]}"/><path d="M60 60q8 1 10 4l${long?'6 72H60':'3 52H60'}z" fill="${C[1]}"/>
+  <path d="M52 72l14 26" stroke="${C[1]}" stroke-width="11" stroke-linecap="round"/><circle cx="67" cy="101" r="6" fill="#ffd0a4"/>
+  <circle cx="53" cy="40" r="19" fill="#ffd0a4"/><path d="M70 32a19 19 0 0 1-22 26q18-4 22-26Z" fill="#f3b98d"/><g fill="#3b1d14"><circle cx="58" cy="37" r="2.400"/><circle cx="68" cy="37" r="2.400"/></g><path d="M64 41q8 1 6 6-3 2-7 0Z" fill="#ef9f78"/>
+  ${{hat:'<path d="M54 50q5-5 9-1 5-4 10 1-5 5-10 2-4 3-9-2Z" fill="#5b3524"/><path d="M30 28h46v6H30z" fill="#2d3a44"/><path d="M37 28V8q16-8 32 0v20Z" fill="#3d4d59"/><path d="M37 22h32v6H37z" fill="#dc3a4b"/>',
+    lad:'<path d="M60 50q5 4 9 0" stroke="#3b1d14" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M33 34q0-24 20-24t20 20q-20-4-40 4Z" fill="#1f9a86"/><circle cx="53" cy="9" r="6" fill="#fff"/><rect x="39" y="32" width="11" height="17" rx="5" fill="#dc3a4b"/><path d="M44 34Q42 12 58 12" stroke="#dc3a4b" stroke-width="4" fill="none"/><path d="M14 20v-14l12-3v13" stroke="#ffd45c" stroke-width="3" fill="none"/><circle cx="11" cy="20" r="4" fill="#ffd45c"/><circle cx="23" cy="16" r="4" fill="#ffd45c"/>',
+    umb:`<path d="M62 52q4-4 8 0" stroke="#3b1d14" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M32 46Q28 14 54 16q18 0 18 14-20-4-26 6 0 12 4 24-14 0-18-14Z" fill="#ffd45c"/><g class="um"><path d="M67 100V-20" stroke="#5b3524" stroke-width="3.500"/><path d="M12-2Q20-42 66-42T122-2q-9-7-18 0-9-7-18 0-10-7-19 0-9-7-18 0-9-7-18 0-9-7-19 0Z" transform="translate(-3 0) scale(.96 1)" fill="#1f9a86"/><path d="M66-42q50 0 54 40-9-7-17 0-4-28-37-40Z" fill="#17806f"/></g>`,
+    post:'<path d="M58 50q6 5 11 0" stroke="#3b1d14" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M34 26q2-18 20-18t18 16v4H34Z" fill="#2f7fae"/><path d="M56 26h26q-2 7-10 6H56Z" fill="#22424f"/><circle cx="62" cy="18" r="4.500" fill="#ffd45c"/><path d="M36 68l28 40" stroke="#8a5a2c" stroke-width="4"/><path d="M18 94h34v28H18z" fill="#c98f4e"/><path d="M24 82h22v14H24z" fill="#fff6df"/><path d="M24 82l11 8 11-8" stroke="#dc3a4b" stroke-width="2" fill="none"/><path d="M18 94h34v12q-17 8-34 0Z" fill="#a8713a"/>'}[k]}
+  ${k==='post'?'':'<path d="M8 150l5 3 8-4 4 8-8 4-1 6-4-5-6 1 3-6z" fill="#ffd45c"/>'}
+  <g class="nd" transform="translate(0 ${k==='hat'?-15:0}) scale(1 .8)"><path d="M30 12q24-22 48 2 2 12-4 14-2 12-7 12t-6-11q-8 0-8 0 0 16-6 16t-6-16q-14 0-11-17Z" fill="var(--sp,#ffd45c)"/><path d="M34 14q8-12 14 0t14 0 12 4M42 22q-4 16 2 26M66 22q6 12 0 24M54 20q-4 10 0 18" stroke="#fff3c4" stroke-width="3.400" fill="none" stroke-linecap="round"/><circle cx="48" cy="6" r="4" fill="#ff8f1f"/></g></svg>`};
+const kid=(m='ok')=>{const e={ok:'<circle cx="46" cy="70" r="5"/><circle cx="74" cy="70" r="5"/><g fill="#fff"><circle cx="47.600" cy="68" r="1.800"/><circle cx="75.600" cy="68" r="1.800"/></g>',joy:'<path d="M40 72q6-9 12 0M68 72q6-9 12 0" fill="none" stroke="#3b1d14" stroke-width="3.600" stroke-linecap="round"/>',half:'<path d="M41 70q5-4 10 0 0 6-5 6t-5-6ZM69 70q5-4 10 0 0 6-5 6t-5-6Z"/><path d="M39 71q7-8 14 0M67 71q7-8 14 0" fill="none" stroke="#3b1d14" stroke-width="3" stroke-linecap="round"/>',zz:'<path d="M40 70q6 7 12 0M68 70q6 7 12 0" fill="none" stroke="#3b1d14" stroke-width="3.400" stroke-linecap="round"/>'}[m];
+  return `<g><path d="M34 34Q14-8 28-34q18 4 24 56ZM86 34q20-42 6-68-18 4-24 56Z" fill="#fff"/><path d="M36 26Q24-4 30-22q10 8 14 42ZM84 26q12-30 6-48-10 8-14 42Z" fill="#ffb3c1"/><path d="M8 72Q8 18 60 18t52 54q0 46-52 46T8 72Z" fill="#fff"/><path d="M112 72q0 46-52 46-10 0-19-2 58-6 56-76 15 12 15 32Z" fill="#dcebee"/><ellipse cx="60" cy="74" rx="37" ry="33" fill="#ffd0a4"/><circle cx="35" cy="84" r="7" fill="#ff8f78" opacity=".7"/><circle cx="85" cy="84" r="7" fill="#ff8f78" opacity=".7"/><g fill="#3b1d14">${e}</g><ellipse cx="60" cy="80" rx="3.600" ry="2.600" fill="#ef8d62"/><path d="${m==='joy'?'M50 87h20q-2 11-10 11T50 87Z" fill="#8d2436':'M53 89q7 6 14 0" fill="none" stroke="#3b1d14" stroke-width="3" stroke-linecap="round'}"/></g>`};
+const catFig=`<path d="M218 348q30 6 28-16-2-12-10-8" fill="none" stroke="#3a3f4b" stroke-width="9" stroke-linecap="round"/><path d="M142 352q-4-40 38-40t44 40Z" fill="#3a3f4b"/><path d="M134 306l4-20 13 9h14l13-9 4 20q2 26-24 26t-24-26Z" fill="#4c5261"/><path d="M144 309q4 4 9 0M164 309q4 4 9 0M154 319l4 3 4-3" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round"/>`;
+const gran=w=>`<svg viewBox="-4 -4 128 134" aria-hidden="true"><circle cx="60" cy="16" r="18" fill="#dfe6e8"/><path d="M14 70Q10 20 60 20t46 50q0 20-10 30H24Q14 90 14 70Z" fill="#eef4f5"/><path d="M106 70q0 20-10 30H78q22-30 6-74 22 12 22 44Z" fill="#c9d6da"/><path d="M26 72q0-34 34-38 34 4 34 38 0 36-34 36T26 72Z" fill="#ffd9b5"/><circle cx="38" cy="86" r="6.500" fill="#ff8f78" opacity=".7"/><circle cx="82" cy="86" r="6.500" fill="#ff8f78" opacity=".7"/><g fill="#dff3f588" stroke="#1c7180" stroke-width="3.400"><circle cx="45" cy="70" r="12.500"/><circle cx="75" cy="70" r="12.500"/><path d="M57.500 69q2.500-2 5 0" fill="none"/></g><circle cx="45" cy="70" r="4.200" fill="#3b1d14"/>${w?'<path d="M69 71q6-6 12 0" fill="none" stroke="#3b1d14" stroke-width="3.600" stroke-linecap="round"/>':'<circle cx="75" cy="70" r="4.200" fill="#3b1d14"/>'}<path d="M48 92q12 11 24 0" fill="none" stroke="#3b1d14" stroke-width="3.200" stroke-linecap="round"/><path d="M28 110q32 16 64 0l8 18H20Z" fill="#dc3a4b"/><g fill="#fff"><circle cx="40" cy="121" r="2.600"/><circle cx="60" cy="124" r="2.600"/><circle cx="80" cy="121" r="2.600"/></g></svg>`;
+const jar=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-34-70h68q10 8 10 22v66q0 12-12 12h-64q-12 0-12-12v-66q0-14 10-22Z" fill="#dff3f5" opacity=".55"/><path d="M-39-50h78q2 0 2 6v60q0 10-10 10h-62q-10 0-10-10v-60q0-6 2-6Z" fill="#ffc23d"/><path d="M22-50h17q2 0 2 6v60q0 10-10 10H10q16-30 12-76Z" fill="#e59d1c"/><g fill="#ffe28a"><path d="M-30-38h11v11h-11zM-2-42h11v11H-2zM16 12h10v10H16zM-26 12h11v10h-11z"/></g><rect x="-36" y="-82" width="72" height="15" rx="4" fill="#dc3a4b"/><path d="M14-82h22v15H14z" fill="#b02639"/><rect x="-32" y="-22" width="64" height="28" rx="3" fill="#fff6df"/><text y="-3" text-anchor="middle" font-family="Balsamiq,sans-serif" font-weight="700" font-size="14" fill="#4b2a1b">Ананас</text></g>`;
+
+/* ---------- суп из окна ---------- */
+const SOUP=[['Борщ','#c8324a'],['Лапша','#ffd45c'],['Гороховый','#a9b545'],['Щи','#d3dc8c']];
+const soup=()=>{const NEED=8;
+  const winSvg=`<svg viewBox="0 0 120 130" aria-hidden="true"><rect x="8" y="4" width="104" height="112" rx="5" fill="#fbe3c0"/><rect x="16" y="12" width="88" height="96" fill="#ffd98a"/><g class="cl"><path d="M16 12h30q-2 50-30 70ZM104 12H74q2 50 30 70Z" fill="#dc3a4b"/><path d="M60 12v96M16 58h88" stroke="#fbe3c0" stroke-width="6"/></g><g class="op"><path d="M16 12h88v96H16z" fill="#f0b45a"/><g transform="translate(24 32) scale(.6)">${kid('joy')}</g><g class="pan"><path d="M34 86h56v14q0 14-14 14H48q-14 0-14-14Z" fill="#1c7180"/><path d="M72 86h18v14q0 14-14 14H66q8-12 6-28Z" fill="#145362"/><ellipse cx="62" cy="86" rx="28" ry="5" fill="var(--sp)"/><circle cx="32" cy="96" r="6.500" fill="#ffd0a4"/><circle cx="92" cy="96" r="6.500" fill="#ffd0a4"/></g></g><path d="M0 112h120v12H0z" fill="#fff"/><path d="M6 124h108v5H6z" fill="#c9824c"/></svg>`;
+  set(`<svg class="pic" viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true"><rect x="-1200" y="-600" width="2800" height="1600" fill="#e0a45c"/><g stroke="#cc8c45" stroke-width="2">${Array.from({length:16},(_,i)=>`<path d="M-1200 ${-60+i*30}H1600"/>`).join('')}</g><rect x="-1200" y="352" width="2800" height="700" fill="#b8733a"/></svg><div class="pave"></div>
+  <div class="w3">${[0,1,2].map(i=>`<button data-w="${i}" aria-label="Окно ${i+1}">${winSvg}</button>`).join('')}</div><div id="hs"></div><div class="chips lo"><span id="cn">0 из ${NEED}</span><span id="mn"></span></div>`);
+  const hs=$('#hs'),W3=[...stage.querySelectorAll('[data-w]')];let W,H,PW,run=false,p=[],s=null,n=0,last=0,raf,sp=0,q=[],si=0,busy=0,miss=0;
+  const size=()=>{W=stage.clientWidth;H=stage.clientHeight;PW=Math.min(84,H*.17)};const ro=new ResizeObserver(size);ro.observe(stage);size();
+  const menu=()=>{const m=SOUP[si%4];$('#mn').textContent='Сегодня: '+m[0].toLowerCase();stage.style.setProperty('--sp',m[1])};menu();
+  const YES={hat:['Непутёвый в шляпе: «Кто это сделал?! …А добавка есть?»','Шляпа полная! Уходит и хлебает на ходу.'],lad:['Наушники в супе. Теперь он слышит, как булькает.','Говорит: «О, горяченькое!» И музыку выключил.'],umb:['Зонтик не спас! Она ворчит, но облизывается.','Попала! Она говорит, что соли маловато.']};
+  const spawn=()=>{if(!q.length)q=['hat','lad','post','umb','hat','lad','umb'].sort(()=>Math.random()-.5);const k=q.pop(),d=Math.random()<.5?1:-1,e=document.createElement('div');e.className='pp k-'+k;e.innerHTML=`<div style="transform:scaleX(${d})">${person(k)}</div>`;hs.append(e);p.push({e,k,d,x:d>0?-PW:W+PW,v:(W*.13+Math.random()*W*.09+n*1.5),um:k==='umb',wet:false})};
+  const pop=(x,y,t)=>{const m=document.createElement('div');m.className='mem dk';m.textContent=t;stage.append(m);const hw=m.offsetWidth/2+8;m.style.left=Math.max(hw,Math.min(W-hw,x))+'px';m.style.top=y+'px';setTimeout(()=>m.remove(),1800)};
+  W3.forEach((b,i)=>b.onclick=()=>{if(!run||s||busy>0)return;W3.forEach(z=>z.classList.remove('open'));b.classList.add('open');note(392,0,.06);const r=b.getBoundingClientRect(),o=stage.getBoundingClientRect(),e=document.createElement('div');e.className='sp';e.style.setProperty('--sp',SOUP[si%4][1]);e.innerHTML='<svg viewBox="0 0 60 76"><path d="M30 0q-4 20-18 36T8 66q8 10 22 10t22-10-4-30T30 0Z" fill="var(--sp)"/><path d="M22 40q8 6 0 14t6 12M38 36q-6 8 2 14t-4 16" stroke="#fff3c4" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="52" r="5" fill="#ff8f1f"/></svg>';stage.append(e);s={e,x:r.left-o.left+r.width/2,y:r.bottom-o.top-16,v:40,c:SOUP[si%4]};busy=.75});
+  const fin=(t,m)=>{s.e.remove();s=null;si++;menu();if(t)say(t,m)};
+  const loop=ts=>{const dt=Math.min((ts-last)/1000||0,.05);last=ts;busy-=dt;if(busy<=0)W3.forEach(z=>z.classList.remove('open'));
+    if(run){sp-=dt;if(sp<=0&&p.filter(o=>!o.wet).length<4){sp=.8+Math.random()*.7;spawn()}}
+    const PH=PW*2.16,gy=H-14,hd=gy-PH*.78;
+    p=p.filter(o=>{o.x+=o.d*o.v*(o.wet?2.600:1)*dt;o.e.style.width=PW+'px';o.e.dataset.v=o.d*o.v;o.e.style.transform=`translate(${o.x-PW/2}px,${gy-PH}px)`;if(o.x<-PW*1.5||o.x>W+PW*1.5){o.e.remove();return false}return true});
+    if(s){s.v+=900*dt;s.y+=s.v*dt;s.e.style.transform=`translate(${s.x-26}px,${s.y-40}px)`;const o=p.find(o=>!o.wet&&s.y>=hd-(o.um?PH*.17:0)&&Math.abs(o.x+o.d*PW*.05-s.x)<PW*(o.um?.62:.46)&&s.y<hd+PH*.35);
+      if(o){o.e.style.setProperty('--sp',s.c[1]);
+        if(o.um){o.um=false;o.e.classList.add('noum');pop(s.x,hd-46,'Бульк!');note(262,0,.12);fin('Зонтик! Подготовилась. Зато теперь он полный. Ещё разок!','oh')}
+        else{o.wet=true;o.e.classList.add('wet');if(o.k==='post'){S.post=true;save();oops();pop(s.x,hd-40,'Ой!');fin('Это же почтальон! Извините! Теперь все письма будут пахнуть супом.','oh')}
+          else{if(o.k==='hat')S.hat=true;miss=0;n++;$('#cn').textContent=n+' из '+NEED;yes();pop(s.x,hd-40,['Шмяк!','Плюх!','Приятного аппетита!','Хлюп!'][n%4]);fin(YES[o.k][Math.random()*2|0],'joy');
+            if(n>=NEED){run=false;save();setTimeout(()=>{if(!stage.contains(hs))return;big();say('Суп кончился! Все накормлены, улица чистая. А на дне кастрюли, смотри, что блестит!','joy',[['Достать',()=>awardKey(0,'Первый ключ от сундука, их всего три! Если устанешь, закрывай игру: я запомню, где мы остановились.')]])},1500)}}}}
+      else if(s.y>gy-10){pop(s.x,gy-70,'Плюх!');fin(['Мимо! Голуби говорят спасибо.','Мимо! Зато лужа вкусная.','Мимо! Жми чуть раньше, чем он дойдёт до окна.'][miss++%3],'oh')}}
+    raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);stop=()=>{cancelAnimationFrame(raf);ro.disconnect()};
+  talk([['Слышишь? Под окнами опять непутёвые прохожие. Шумят, толкаются и кидают фантики!','oh'],['А у нас как раз суп остался. Жми на окно, под которым идёт непутёвый.','joy'],['Только в почтальона не попади. Он с сумкой и в синем, он хороший.','ok','Суп готов!']],()=>{run=true;say('Осторожно, горячо! Шучу, он тёплый.','joy')})};
+
+/* ---------- бабушкин компот ---------- */
+const ING={kab:['Кабачок','<path d="M12 74Q4 60 20 50L66 18q14-8 22 4t-4 22L38 76Q22 86 12 74Z" fill="#2f8a4c"/><path d="M88 22q8 12-4 22L38 76Q22 86 12 74q18 4 34-8l34-26q10-8 8-18Z" fill="#1f6a3a"/><path d="M22 60l50-36M28 70l52-37" stroke="#a5d06f" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="11 7"/><path d="M80 14l10-8 6 8-9 8z" fill="#7a9a3c"/>'],
+  pine:['Ананас','<ellipse cx="50" cy="64" rx="24" ry="30" fill="#ff8f1f"/><path d="M30 50l34 36M28 66l22 26M40 38l32 34M70 50L36 86M73 66L50 92M60 38L28 70" stroke="#b65605" stroke-width="3"/><path d="M50 40Q26 32 24 12q14 2 20 12 0-16 6-20 6 4 6 20 6-10 20-12-2 20-26 28Z" fill="#1f9a86"/>'],
+  lemon:['Лимон','<path d="M10 50q4-8 10-12 28-28 58 0 8 4 12 12-4 8-12 12-30 28-58 0-6-4-10-12Z" fill="#ffd93b"/><path d="M90 50q-4 8-12 12-30 28-58 0 46 10 60-24 6 4 10 12Z" fill="#e6b400"/><path d="M30 42q8-10 20-10" stroke="#fff6c2" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+  sugar:['Сахар','<path d="M16 44h68q-2 42-26 42H42Q18 86 16 44Z" fill="#1c7180"/><path d="M64 44h20q-2 42-26 42H48q18-8 16-42Z" fill="#145362"/><path d="M18 44q6-24 32-26 26 2 32 26Z" fill="#fff"/><path d="M34 28h12v12H34zM52 24h12v12H52zM44 34h12v10H44z" fill="#e4f1f3"/><path d="M30 60h40" stroke="#a9dbe0" stroke-width="4" stroke-dasharray="7 6"/>'],
+  mint:['Мята','<path d="M50 92Q48 60 52 26" stroke="#1b7560" stroke-width="5" fill="none"/><path d="M51 40q-26 2-32-16 22-8 32 16ZM52 40q26 0 30-18-22-6-30 18ZM50 62q-28 4-36-14 24-10 36 14ZM51 62q28 2 34-16-24-8-34 16ZM52 26q-10-12 0-24 10 12 0 24Z" fill="#35b27f"/><path d="M50 84q-22 2-28-12 20-6 28 12ZM51 84q22 0 28-14-20-4-28 14Z" fill="#1f9a6c"/>'],
+  boot:['Валенок','<path d="M28 10h34v46q28 4 28 24 0 8-8 8H28Z" fill="#7b818d"/><path d="M50 10h12v46q28 4 28 24 0 8-8 8H60q-14-40-10-78Z" fill="#5f6571"/><path d="M26 8h38v10H26z" fill="#a9dbe0"/>'],
+  fish:['Рыбка',WHO[1].i],onion:['Лук','<path d="M50 14q4 16 22 28 18 14 8 32-10 14-30 14T20 74q-10-18 8-32 18-12 22-28Z" fill="#d98a3d"/><path d="M50 14q4 16 22 28 18 14 8 32-10 14-30 14 26-30 0-74Z" fill="#b56a24"/><path d="M50 14v-10M50 30q-22 26-10 56M50 30q22 26 10 56" stroke="#8a4a14" stroke-width="2.500" fill="none"/>']};
+const compote=()=>{const Q=[['kab','А, помощница! Варим ананасовый компот, легендарный. Подай ананас: вон тот, зелёный, длинный.','Да вот же он. Немножко похож на кабачок. Но ты никому не говори.'],['lemon','Вот он, ананас! Самый ананасистый. Теперь положи солнышко, только кислое.','Жёлтое, от него щёки сводит.'],['sugar','Аж ухо свело! Теперь сахару. Сколько? Как в прошлый раз!','Сыпь, пока не скажу «стоп».'],['mint','Стоп! Куда столько! …Ничего, вкуснее будет. Теперь веточку лета, она холодит нос.','Зелёная, с листиками. У забора растёт.']],
+   D={pine:'Этот? Нет, этот для красоты. Он тут с прошлого Нового года стоит.',boot:'Валенок в компот не кладём. Только в кисель.',fish:'Рыбку отдай коту, он давно смотрит.',onion:'Лук не надо. Компот и так до слёз хороший.'},ord=['boot','lemon','pine','onion','sugar','kab','fish','mint'];let k=0,sg=0;
+  const pot=`<svg viewBox="0 0 240 200" aria-hidden="true"><path d="M8 78h30v44H8q-8-22 0-44ZM232 78h-30v44h30q8-22 0-44Z" fill="#b02639"/><circle cx="120" cy="100" r="96" fill="#dc3a4b"/><circle cx="120" cy="100" r="86" fill="#fff"/><circle cx="120" cy="100" r="80" fill="#cfe9ec"/><circle id="liq" cx="120" cy="100" r="78" fill="#a9dbe0"/><path d="M62 66q18-28 50-34" stroke="#fff" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" fill="none"/><g id="fl"></g><g id="sn" style="opacity:0"><path d="M0 0L70-90" stroke="#8a5a2c" stroke-width="11" stroke-linecap="round"/><ellipse rx="19" ry="14" transform="rotate(-50)" fill="#a8713a"/></g></svg>`;
+  set(`<svg class="pic" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-1200" y="-900" width="2800" height="2400" fill="#1f8f86"/><g fill="#1a7f78">${Array.from({length:26},(_,i)=>`<rect x="${-1200+i*108}" y="-900" width="54" height="2400"/>`).join('')}</g><g fill="#2fa79d" opacity=".55">${Array.from({length:22},(_,i)=>`<rect x="-1200" y="${-900+i*108}" width="2800" height="54"/>`).join('')}</g></svg><div class="pot">${pot}</div><div class="tray">${ord.map(i=>`<button data-n="${i}" aria-label="${ING[i][0]}"><svg viewBox="0 0 100 100" aria-hidden="true">${ING[i][1]}</svg></button>`).join('')}</div>`,1);
+  const fl=$('#fl'),liq=$('#liq'),hint=['Подсказка',()=>say(Q[k][2],'wink',[hint]),'g'],ask=()=>say(Q[k][1],'gran',[hint]);
+  const put=(n,f)=>{for(let i=0;i<n;i++){const a=i*2.4+k,r=24+(i*17+k*11)%40;fl.insertAdjacentHTML('beforeend',`<g transform="translate(${120+Math.cos(a)*r} ${100+Math.sin(a)*r}) rotate(${i*50})">${f}</g>`)}};
+  const FL={kab:()=>put(7,'<rect x="-10" y="-10" width="20" height="20" rx="4" fill="#e4efb0"/><path d="M-10-10h20v5h-20z" fill="#3f9a55"/>'),lemon:()=>put(4,'<circle r="13" fill="#ffd93b"/><circle r="10" fill="#fff3b0"/><path d="M-9 0H9M-4.500-8l9 16M4.500-8l-9 16" stroke="#ffd93b" stroke-width="2"/>'),sugar:()=>put(3,'<rect x="-6" y="-6" width="12" height="12" fill="#fff"/>'),mint:()=>put(4,'<path d="M-14 0Q0-12 14 0 0 12-14 0Z" fill="#1f9a6c"/>')};
+  stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const i=b.dataset.n;if(k>3)return;
+    if(i!==Q[k][0]){oops();say(D[i]||(b.disabled?'':'Рано! Не торопи бабушку.'),'gran',[hint]);return}
+    const a=b.getBoundingClientRect(),c=stage.querySelector('.pot').getBoundingClientRect(),g=b.querySelector('svg').cloneNode(true),o=stage.getBoundingClientRect(),d=document.createElement('div');d.className='thr';d.style.cssText=`left:${a.left-o.left+a.width/2-27}px;top:${a.top-o.top}px;--dx:${c.left+c.width/2-a.left-a.width/2}px;--dy:${c.top+c.height/2-a.top-27}px`;d.append(g);stage.append(d);setTimeout(()=>d.remove(),600);
+    yes();FL[i]();if(i==='sugar'&&++sg<3){say(['Ещё.','Ещё-о-о.'][sg-1],'gran',[hint]);return}b.disabled=true;k++;if(k<4)ask();else stir()});
+  const stir=()=>{const P=stage.querySelector('.pot');stage.querySelector('.tray').classList.add('gone');P.classList.add('bigp');let on=false,la=0,sum=0,rot=0,st=0,fast=false,lt=0;const NEEDR=Math.PI*2*8,sn=$('#sn');sn.style.opacity=1;sn.setAttribute('transform','translate(160 120)');
+    const mix=t=>{const A=[185,217,138],B=[255,194,61];liq.setAttribute('fill','rgb('+A.map((v,i)=>v+(B[i]-v)*t|0)+')')};mix(0);
+    const at=e=>{const r=P.querySelector('svg').getBoundingClientRect(),z=240/r.width;return[(e.clientX-r.left)*z-120,(e.clientY-r.top)*z-100]};
+    const mv=e=>{const [x,y]=at(e),a=Math.atan2(y,x),r=Math.min(56,Math.hypot(x,y));sn.setAttribute('transform',`translate(${120+Math.cos(a)*r} ${100+Math.sin(a)*r})`);if(!on)return;let d=a-la;d-=Math.round(d/(2*Math.PI))*2*Math.PI;la=a;if(Math.hypot(x,y)<10)return;sum+=Math.abs(d);rot+=d*30;fl.setAttribute('transform',`rotate(${rot} 120 100)`);mix(Math.min(1,sum/NEEDR));
+      const v=Math.abs(d)/Math.max(1,e.timeStamp-lt)*1000;lt=e.timeStamp;if(v>26&&!fast&&st<2){fast=true;say('Тише, тише! Это не гоголь-моголь.','gran')}
+      if(st===0&&sum>NEEDR*.35){st=1;note(P0[1]);say('Уже немножко ананас. Мешай, мешай.','gran')}else if(st===1&&sum>NEEDR*.72){st=2;note(P0[2]);say('О, пошёл запах! Чуешь? Ананасы! …Ну, почти.','wink')}
+      else if(st===2&&sum>=NEEDR){st=3;on=false;P.onpointermove=P.onpointerdown=null;big();say('Цвет ананасовый? Ананасовый. Значит, и компот ананасовый!','gran',[['Звать гостей',guests]])}};
+    const P0=P5;P.style.touchAction='none';P.onpointerdown=e=>{e.preventDefault();try{P.setPointerCapture(e.pointerId)}catch(_){}on=true;const [x,y]=at(e);la=Math.atan2(y,x);lt=e.timeStamp;mv(e)};P.onpointermove=mv;P.onpointerup=P.onpointercancel=()=>on=false;
+    say('Всё на месте. Теперь мешай ложкой по кругу, пока не станет похоже на ананас.','gran')};
+  talk([['Чуешь? Пахнет бабушкиным компотом! Второй ключ у неё в кармане фартука. Просто так не отдаст.','oh','Помочь бабушке']],ask)};
+const P5=P;
+const guests=()=>{const g=(k,x,s,c)=>`<g transform="translate(${x} 86) scale(${s})" class="wet" style="--sp:${c}">${person(k).replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`,cup=x=>`<path d="M${x} 262h34l-4 40h-26z" fill="#dff3f5"/><path d="M${x+1} 272h32l-3 30h-26z" fill="#ffc23d"/>`;
+  set(`<svg class="pic gst" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-1200" y="-900" width="2800" height="2400" fill="#e58a4e"/><g fill="#db7a3f">${Array.from({length:56},(_,i)=>`<path d="M${-1180+i*50}-900h22V900h-22z"/>`).join('')}</g><path d="M-1200 24Q-60 90 200 34T1600 24" stroke="#17604f" stroke-width="9" fill="none"/>${[20,90,160,240,310,380].map((x,i)=>`<circle cx="${x}" cy="${[62,66,50,40,42,42][i]}" r="9" fill="${['#ffd45c','#dc3a4b','#a9dbe0'][i%3]}"/>`).join('')}${g('lad',14,1.3,'#d3dc8c')}${g('umb',250,1.3,'#c8324a').replace('class="um"','class="um" style="display:none"')}${g('hat',132,1.36,'#ffd45c')}<path d="M-1200 300H1600V1500H-1200Z" fill="#1c7180"/><path d="M-1200 300H1600v12H-1200Z" fill="#dc3a4b"/><g fill="#2b8b96">${Array.from({length:20},(_,i)=>`<circle cx="${-160+i*40}" cy="${344+i%2*26}" r="6"/>`).join('')}</g>${cup(34)}${cup(116)}${cup(338)}${jar(262,300,1.1)}</svg>`,1);
+  yes();talk([['Пришла вся семья. И непутёвые тоже пришли! Говорят, после такого супа очень хочется компота.','oh']],()=>say('Гость пробует: «Божественно! Это ведь ананасы?» Ну, что ответишь?','gran',[['Конечно!',()=>{S.kab=1;end('Наш человек. Тс-с, это теперь наш с тобой секрет.')}],['Это кабачки',()=>{S.kab=2;end('Все хохочут: «Кабачки! Вот выдумщица!» Никто не поверил. Секрет цел.')}]]));
+  const end=t=>{save();yes();say(t,'wink',[['Ещё стаканчик',()=>awardKey(1,'Второй ключ! Бабушка достала его из фартука. И карамельку, но её я уже съел.')]])}};
+
+/* ---------- дождаться маму ---------- */
+const mama=()=>{const L=[[262,226,.5],[136,240,.6],[268,266,.74],[122,294,.9],[238,326,1.08]];let n=-1,busy=false;
+  const lamp=(x,y,s,i)=>`<g data-i="l${i}" class="lamp" transform="translate(${x} ${y}) scale(${s})"><rect x="-44" y="-86" width="88" height="100" fill="#0000"/><circle class="gl" cx="0" cy="-58" r="84" fill="url(#lg)"/><path d="M-2.500 6h5v-58h-5zM-9 6H9v5H-9z" fill="#0a2430"/><path class="bu" d="M-9-70H9l-4 20H-5Z"/><path d="M-12-70L0-80 12-70Z" fill="#0a2430"/></g>`;
+  const wins=[];[[10,96,5,4],[122,66,4,5],[222,104,4,4],[316,78,4,5]].forEach(([x,y,c,r])=>{for(let i=0;i<c;i++)for(let j=0;j<r;j++)if((i*3+j*5+x)%4<3)wins.push([x+9+i*17,y+12+j*20])});
+  set(`<svg class="pic" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="lg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><rect x="-1200" y="-900" width="2800" height="2400" fill="#0c3040"/><g fill="#fff">${Array.from({length:40},(_,i)=>`<circle cx="${(i*97)%760-180}" cy="${(i*53)%170-90}" r="${i%5?1.1:2}" opacity=".7"/>`).join('')}</g><path d="M330 8a24 24 0 1 0 14 40 21 21 0 0 1-14-40Z" fill="#ffe9a8"/>
+  <path d="M-1200 130H-20V96h122V66h96v38h90V78h92v44H1600V500H-1200Z" fill="#071f2b"/>${wins.map(([x,y],i)=>`<rect class="hw" data-h="${i}" x="${x}" y="${y}" width="9" height="12"/>`).join('')}
+  <path d="M-1200 200Q-100 186 200 200T1600 196V900H-1200Z" fill="#2b6573"/><path d="M196 200q30 12 50 26 20 16-60 24-70 14-20 32 120 14 104 40-16 26-70 40h70q40-22 34-44-6-32-130-46-24-10 50-20 70-14 44-34-20-14-60-20Z" fill="#7fb7c1"/>
+  ${L.map((l,i)=>lamp(...l,i)).join('')}<g id="mm" style="transform:translate(200px,204px) scale(.26);transition:transform 1.500s ease-in-out"><g class="wk"><path d="M-10-10h8v14h-8zM3-10h8v14H3z" fill="#3b1d14"/><path d="M-16-58Q0-68 16-58L24-6h-48Z" fill="#e0a030"/><path d="M6-62q8 1 10 4L24-6H8Z" fill="#b87a18"/><path d="M-17-54l-8 26M17-54l8 26" stroke="#e0a030" stroke-width="9" stroke-linecap="round"/><path d="M20-30h18v18H20z" fill="#dc3a4b"/><path d="M24-30q5-10 10 0" stroke="#dc3a4b" stroke-width="3" fill="none"/><circle cy="-74" r="14" fill="#ffd0a4"/><path d="M-17-74q-2-24 17-24t17 24q-17-8-34 0Z" fill="#dc3a4b"/><circle cy="-100" r="5" fill="#fff"/><path d="M-15-62h30v9h-30z" fill="#1f9a86"/><g fill="#3b1d14"><circle cx="-5" cy="-72" r="1.800"/><circle cx="5" cy="-72" r="1.800"/></g><path d="M-4-67q4 3 8 0" stroke="#3b1d14" stroke-width="1.800" fill="none"/></g></g>
+  <path d="M-1200 392H1600V1500H-1200Z" fill="#6b3a26"/><path d="M-1200 392H1600v9H-1200Z" fill="#8a4e33"/><path d="M-10-900h20V392h-20zM390-900h20V392h-20z" fill="#6b3a26"/>
+  <g data-i="room"><rect x="24" y="306" width="84" height="100" fill="#0000"/><circle class="gl" cx="66" cy="338" r="120" fill="url(#lg)"/><path d="M60 348h12v42H60zM46 388h40v9H46z" fill="#a34a26"/><path class="sh" d="M48 312h36l14 40H34Z"/></g>
+  <g transform="translate(152 326) scale(.98)"><path d="M34 34Q14-8 28-34q18 4 24 56ZM86 34q20-42 6-68-18 4-24 56Z" fill="#e8f3f5"/><path d="M8 72Q8 18 60 18t52 54q0 60-8 76H16Q8 130 8 72Z" fill="#e8f3f5"/><path d="M112 72q0 60-8 76H78q28-60 6-124 28 12 28 48Z" fill="#b9d6dc"/><path d="M60 22v96" stroke="#cfe3e7" stroke-width="3"/></g>
+  ${jar(306,372,.62)}${S.cat?`<g transform="translate(222 190) scale(.6)">${catFig}</g>`:''}</svg><div class="warm"></div>`);
+  const mm=$('#mm'),room=stage.querySelector('[data-i=room]'),lm=L.map((_,i)=>stage.querySelector(`[data-i=l${i}]`)),hw=[...stage.querySelectorAll('.hw')],tm=[];stop=()=>tm.forEach(clearTimeout);const later=(f,t)=>tm.push(setTimeout(f,t));
+  hw.map(e=>[Math.random(),e]).sort((a,b)=>a[0]-b[0]).forEach(([,e],i)=>{if(i<hw.length-2)later(()=>e.classList.add('off'),1500+i*260)});
+  const F=[523,587,659,784,880];
+  const step=i=>{lm[i]&&lm[i].classList.add('nx')};
+  room.onclick=()=>{if(n>-1||busy)return;if(!room.classList.contains('rd'))return;n=0;room.classList.add('on');stage.querySelector('.warm').classList.add('on');note(392,0,.1);note(523,.2,.1);step(0);say('Вон она, видишь? Совсем маленькая. Зажигай фонари один за другим, чтобы ей было светло идти.','ok')};
+  lm.forEach((g,i)=>g.onclick=()=>{if(n<0||busy)return;if(i!==n){if(i>n)say('Сначала тот, что ближе к ней.','shut');return}busy=true;g.classList.remove('nx');g.classList.add('on');note(F[i],0,.12);note(F[i]/2,.05,.08);const [x,y,s]=L[i];mm.style.transform=`translate(${x+(x>200?-44:44)*s}px,${y+4}px) scale(${s*.72})`;
+    say(['Идёт.','Снег скрипит. Она торопится.','В сумке у неё что-то вкусное.','Она увидела наше окно!','Уже у самого дома…'][i],'ok');later(()=>{busy=false;n++;if(n<5)step(n);else say('Слышишь? Шаги на лестнице.','shut',[['Слышу',bed]])},1500)});
+  talk([['Дальше тихо. Это одно старое окно, я его очень берегу.','shut'],['Все уже ложатся, огни гаснут. А кто-то маленький не спит и ждёт маму.','ok']],()=>{room.classList.add('rd');say('Зажги лампу на окне, чтобы мама издалека увидела, где дом.','ok')})};
+const bed=()=>{set(`<svg class="pic" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid meet" style="touch-action:none"><defs><linearGradient id="dl" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient></defs><rect x="-1200" y="-900" width="2800" height="2400" fill="#174456"/><g fill="#1d5063">${Array.from({length:30},(_,i)=>`<circle cx="${(i*71)%560-80}" cy="${(i*47)%300-40}" r="5"/>`).join('')}</g><rect x="28" y="38" width="92" height="104" fill="#0c3040"/><path d="M34 44h80v92H34z" fill="#0a2836"/><path d="M84 58a15 15 0 1 0 9 25 13 13 0 0 1-9-25Z" fill="#ffe9a8"/><path d="M74 44v92M34 90h80" stroke="#2b6573" stroke-width="5"/>
+  <path d="M440-60L-60 440H440Z" fill="url(#dl)"/>
+  <path d="M-1200 190h2800v300H-1200z" fill="#8a4e33"/><path d="M-1200 190h2800v14H-1200z" fill="#a8673f"/><path d="M62 250q0-34 40-34h200q40 0 40 34v80H62Z" fill="#fff"/><path d="M300 216q42 0 42 34v80h-60q34-50 18-114Z" fill="#cfe3e7"/>
+  <g id="kd" transform="translate(112 208) scale(1.5)">${kid('ok')}</g>
+  <path d="M-1200 372H-60Q80 342 200 360T460 356H1600V1600H-1200Z" fill="#dc3a4b"/><g>${Array.from({length:44},(_,i)=>`<path d="M${-1160+i*56} ${i%2?384:380}h50v52h-50z" fill="${['#ffd45c','#1f9a86','#ff8f1f','#a9dbe0'][i%4]}"/>`).join('')}</g><path d="M-1200 372H-60Q80 342 200 360T460 356H1600v14H460Q320 370 200 374T-60 386H-1200Z" fill="#fff"/>
+  ${S.cat?`<g transform="translate(140 84) scale(.9)">${catFig}</g>`:''}<g id="zz" opacity="0" fill="#ffe9a8" font-family="Balsamiq,sans-serif" font-weight="700"><text x="282" y="236" font-size="24">z</text><text x="304" y="208" font-size="32">z</text><text x="332" y="174" font-size="42">z</text></g>
+  <g id="arm"><path id="slv" fill="none" stroke="#e0a030" stroke-width="54" stroke-linecap="round"/><path id="slv2" fill="none" stroke="#b87a18" stroke-width="12" stroke-linecap="round" opacity=".7"/><g id="hand"><path d="M30-26Q8-32-14-24-46-16-56-4q-6 8 4 9-8 6 0 11-4 8 6 10 2 7 12 5Q-10 40 14 26 34 16 34-4Z" fill="#ffd0a4"/><path d="M34-4q0 20-20 30-24 14-48 5 40-2 56-26 8-14 0-32 12 6 12 23Z" fill="#f3b98d"/><path d="M-52 5Q-36 0-22 2M-52 16q14-6 28-4" stroke="#e8a67a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M16-34q28 2 32 24t-14 42" stroke="#fff6df" stroke-width="13" fill="none" stroke-linecap="round"/></g></g></svg>`);
+  const sv=stage.querySelector('svg.pic'),h=$('#hand');let d=0,st=0,on=false,lx=0,ly=0;
+  const put=(x,y)=>{x=Math.max(120,Math.min(300,x));y=Math.max(212,Math.min(290,y));h.setAttribute('transform',`translate(${x} ${y})`);const p=`M${x+34} ${y-6}Q${x+110} ${y-60} 470 40L1500-600`;$('#slv').setAttribute('d',p);$('#slv2').setAttribute('d',`M${x+52} ${y+10}Q${x+126} ${y-38} 480 62L1510-576`);const r=[x-lx,y-ly];lx=x;ly=y;return Math.hypot(...r)};put(300,218);
+  const at=e=>{const m=sv.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[q.x+8,q.y-6]};
+  const eyes=m=>$('#kd').innerHTML=kid(m);
+  sv.onpointerdown=e=>{e.preventDefault();on=true;put(...at(e))};sv.onpointerup=sv.onpointercancel=()=>on=false;
+  sv.onpointermove=e=>{if(!on||st>3)return;d+=put(...at(e));
+    if(st===0&&d>260){st=1;note(659,0,.08);eyes('joy');say('Пришла. Я же говорила, что приду.','mama')}
+    else if(st===1&&d>1000){st=2;note(587,0,.08);eyes('half');say('Ты моя хорошая. Всё-всё, я дома.','mama')}
+    else if(st===2&&d>1800){st=3;note(523,0,.08);eyes('zz');say('Спи, малышка.','mama')}
+    else if(st===3&&d>2300){st=4;$('#zz').setAttribute('opacity','.9');$('#arm').style.opacity=0;[659,587,523,392].forEach((f,i)=>note(f,i*.35,.07));say('Уснула… Тс-с. Под подушкой что-то блестит.','shut',[['Тихонько достать',()=>awardKey(2,'Третий ключ. Мы вышли на цыпочках, никого не разбудили. Теперь к сундуку!')]])}};
+  note(392,0,.08);note(523,.25,.08);say('Мама дома! Погладь малышку по голове, она так ждала. Води пальцем, тихонько.','shut')};
 
 /* ---------- 8. слово ---------- */
-const slovo=()=>{let w=[],bad=0;const L=[...ORDER];
+const slovo=()=>{let n=0;set(chestPic()+`<div class="lets ks">${[0,1,2].map(i=>`<button data-k="${i}" aria-label="Ключ ${i+1}">${keySvg(i)}</button>`).join('')}</div>`);say('Вот он, сундук! Сначала замки. Вставляй ключи.','oh');
+  stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{b.disabled=true;n++;note(196,0,.15);note(784,.12);const c=stage.querySelector('svg.pic');c.classList.remove('no');void c.getBoundingClientRect();c.classList.add('no');if(n<3)say(['Щёлк! Пахнет супом.','Щёлк! Сундук чихнул.'][n-1],'joy');else setTimeout(()=>{yes();word()},700)})};
+const word=()=>{let w=[],bad=0;const L=[...ORDER];
   set(chestPic()+`<div class="lets">${L.map((c,i)=>`<button data-l="${i}" style="background:${COL[c]}">${c}</button>`).join('')}</div>`);
   const bt=[...stage.querySelectorAll('[data-l]')];
   const draw=()=>{$('#slots').innerHTML=[...WORD].map((_,i)=>i in w?`<button class="slot on" data-s="${i}" aria-label="Убрать ${L[w[i]]}" style="background:${COL[L[w[i]]]}">${L[w[i]]}</button>`:'<div class="slot"></div>').join('');bt.forEach((b,i)=>b.disabled=w.includes(i));
@@ -402,20 +564,20 @@ const slovo=()=>{let w=[],bad=0;const L=[...ORDER];
     let k=0;while(k<w.length&&L[w[k]]===WORD[k])k++;w=w.slice(0,k);w.push(L.findIndex((c,i)=>c===WORD[k]&&!w.includes(i)));note(P[k]);draw();say(`Ладно, ладно: дальше буква ${WORD[k]}. Я ничего не говорил!`,'shut',[hint]);check()},'g'];
   const J={'КАШАМЫЛ':'«Каша мыл». Сундук просит объяснить, кто мыл и зачем.','ЛАМЫШКА':'«Ламышка»? Это маленькая лама? Сундук умилился, но не открылся.','МЫШКАЛА':'«Мышкала»! Звучит как очень большая мышь.','КАМЫШЛА':'«Камышла»? Похоже на болото. Тоже красиво.'};
   const check=()=>{if(w.length<7)return;const t=w.map(i=>L[i]).join('');
-    if(t===WORD){setTimeout(()=>{set(chestPic(true));big();S.step=9;save();talk([['МАЛЫШКА! Открылось! Открылось!!!','joy'],['Ой… А на конверте так и написано: «Малышке, лично в руки». Это же тебе!','oh'],['Держи своё письмо. И прости за шкаф.','joy','Открыть письмо']],mail)},600)}
+    if(t===WORD){setTimeout(()=>{set(chestPic(true));big();S.step=12;save();talk([['МАЛЫШКА! Открылось! Открылось!!!','joy'],['Ой… А на конверте так и написано: «Малышке, лично в руки». Это же тебе!','oh'],...(S.post?[['Только конверт немного пахнет супом. Почтальон просил не спрашивать.','ok']]:[]),['Держи своё письмо. И прости за шкаф.','joy','Открыть письмо']],mail)},600)}
     else setTimeout(()=>{oops();bad++;say(J[t]||`«${t[0]+t.slice(1).toLowerCase()}»? Красиво, но сундук такого слова не знает.`,'oh',[hint]);w=[];draw()},600)};
   bt.forEach((b,i)=>b.onclick=()=>{if(w.length>6)return;w.push(i);note(P[w.length]);draw();check()});draw();
-  say('Сложи из букв волшебное слово, и сундук откроется! Лишнюю букву можно убрать, нажми на неё наверху.','ok',[hint])};
+  say('Щёлк! Осталось волшебное слово. Сложи его из букв! Лишнюю букву можно убрать, нажми на неё наверху.','ok',[hint])};
 
 /* ---------- 9. письмо ---------- */
-const mail=()=>{S.done=true;S.step=9;save();big();const m=document.createElement('div');m.id='mail';
+const mail=()=>{S.done=true;S.step=12;save();big();const m=document.createElement('div');m.id='mail';
   m.innerHTML=`<div class="in"><article class="sheet"><svg class="st" viewBox="0 0 80 92" aria-hidden="true"><path d="M2 2h76v88H2z" fill="none" stroke="#fff6df" stroke-width="5" stroke-dasharray="5 5"/><rect x="4" y="4" width="72" height="84" fill="#1c7180"/><path d="M4 70q36-16 72 0v18H4Z" fill="#dff3f5"/>${tree(40,72,.62,'#0f5346','#1b7560')}<path d="M40 8l2.4 5 5.6.6-4 4 1 5.400-5-2.600-5 2.600 1-5.400-4-4 5.600-.600z" fill="#ffd45c"/></svg>
-  <p class="hi">Здравствуй, ${CFG.name?esc(CFG.name):'малышка'}!</p>${CFG.letter.map(p=>`<p>${esc(p)}</p>`).join('')}<p>С Новым годом!</p><p class="sg">${esc(CFG.sign)}</p>${CFG.ps?`<p>${esc(CFG.ps)}</p>`:''}</article>
-  ${S.boy?`<div class="keep"><div class="poster"><b>Хороший мальчик</b><img src="${S.boy}" alt="Твой портрет"><small>Тот самый, из P. S.</small></div><div><div class="m">${mand}<img src="${S.face}" alt="Твой мандарин"></div>Мандарин-напарник передаёт привет</div><div><div class="m"><img src="${S.flake}" alt="Твоя снежинка"></div>Твой снег всё ещё идёт</div><div class="poster l"><b>Олень найден</b><img src="${S.deer}" alt="Твой олень"><small>Автор портрета награждён</small></div></div>`:''}
+  <p class="hi">Здравствуй, ${CFG.name?esc(CFG.name):'малышка'}!</p>${CFG.letter.map(p=>`<p>${esc(p)}</p>`).join('')}<p>С Новым годом!</p><p class="sg">${esc(CFG.sign)}</p>${CFG.ps?`<p>${esc(CFG.ps)}</p>`:''}${S.post?'<svg class="stn" viewBox="0 0 120 80" aria-hidden="true"><path d="M20 40Q10 14 44 14t52 10 14 32-40 16-50-32Z" fill="#f3cf73" opacity=".55"/><path d="M36 34q10-10 16 2t16 2 18 6" stroke="#e5b94f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>':''}</article>
+  ${S.boy?`<div class="keep"><div class="poster"><b>Хороший мальчик</b><img src="${S.boy}" alt="Твой портрет"><small>Тот самый, из P. S.</small></div><div><div class="m">${mand}<img src="${S.face}" alt="Твой мандарин"></div>Мандарин-напарник передаёт привет</div><div><div class="m"><img src="${S.flake}" alt="Твоя снежинка"></div>Твой снег всё ещё идёт</div><div class="poster l"><b>Олень найден</b><img src="${S.deer}" alt="Твой олень"><small>Автор портрета награждён</small></div><div class="poster l2"><b>Спасибо за суп!</b><svg class="ph wet" viewBox="0 -14 100 100" aria-hidden="true">${person('hat').replace(/<svg[^>]*>|<\/svg>/g,'')}</svg><small>Непутёвый прохожий</small></div><div><svg class="jr" viewBox="-52 -90 104 126" aria-hidden="true">${jar(0,0,1)}</svg>Компот ананасовый. Бабушка подмигивает</div></div>`:''}
   <div class="end"><button class="b g" id="back">Вернуться к шкафу</button></div></div>`;
   document.body.append(m);m.scrollTop=0;$('#back').onclick=()=>{m.remove();title()}};
 
-const STEPS=[intro,mandarin,sani,olen,flake,bells,gifts,boy,slovo,mail];
+const STEPS=[intro,mandarin,sani,soup,olen,flake,compote,bells,gifts,boy,mama,slovo,mail];
 snow();title();
 }
 </script>
